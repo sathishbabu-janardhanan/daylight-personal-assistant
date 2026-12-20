@@ -199,13 +199,24 @@ document.querySelectorAll('[data-mood]').forEach(button => button.onclick = () =
   save();
   render();
 });
+const reminderForm = document.getElementById('reminderForm');
+const reminderInput = document.getElementById('reminderInput');
 document.getElementById('addReminder').onclick = () => {
-  const reminder = prompt('What gentle reminder would help?');
-  if (reminder === null) return;
-  const value = reminder.trim();
-  if (!value) { toast('No reminder added.'); return; }
+  reminderForm.hidden = false;
+  reminderInput.focus();
+};
+document.getElementById('cancelReminder').onclick = () => {
+  reminderForm.reset();
+  reminderForm.hidden = true;
+};
+reminderForm.onsubmit = event => {
+  event.preventDefault();
+  const value = reminderInput.value.trim();
+  if (!value) { toast('Please enter a reminder first.'); reminderInput.focus(); return; }
   state.reminders.push({ id: makeId(), text: value.slice(0, 180), done: false });
   save('Reminder added');
+  reminderForm.reset();
+  reminderForm.hidden = true;
   render();
 };
 document.getElementById('ideaForm').onsubmit = event => {
