@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f7f4">
-  <meta name="description" content="A private, phone-friendly personal assistant workspace.">
+  <meta name="description" content="A phone-friendly personal assistant workspace.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'self'; upgrade-insecure-requests">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <title>Daylight — Personal assistant</title>
@@ -31,7 +33,7 @@
           <button class="feature-card" data-nav="money"><span class="feature-icon blue">↗</span><strong>Portfolio</strong><small>Track stocks and mutual funds</small><span class="card-arrow">↗</span></button>
           <button class="feature-card" data-nav="settings"><span class="feature-icon neutral">⚙</span><strong>Connections</strong><small>Set up Google services</small><span class="card-arrow">↗</span></button>
         </div>
-        <div class="privacy-note"><span>⌑</span><p><strong>Your data stays on this device in this preview.</strong><br>Connectors and secure account sync are the next build step.</p></div>
+        <div class="privacy-note"><span>⌑</span><p><strong>Your data stays in this browser on this device.</strong><br>This preview does not encrypt saved entries. Don’t enter passwords, account credentials, or highly sensitive notes.</p></div>
       </section>
 
       <section class="view" id="tasksView"><div class="page-title"><span class="eyebrow">A little at a time</span><h1>My tasks</h1><p class="muted">Keep the important things in view.</p></div><form id="taskForm" class="add-form"><input id="taskInput" maxlength="90" placeholder="Add a task…" aria-label="Task name" required><button class="primary-button">Add</button></form><div class="list-card" id="allTasks"></div></section>
