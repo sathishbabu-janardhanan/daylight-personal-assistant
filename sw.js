@@ -1,4 +1,4 @@
-const CACHE = 'daylight-shell-v3';
+const CACHE = 'daylight-shell-v4';
 const FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => {
