@@ -22,6 +22,7 @@ function loadState() {
     if (!raw) return defaultState();
     const saved = JSON.parse(raw);
     const source = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    const base = defaultState();
     const list = (value, limit, fallback) => value === undefined ? fallback.slice() : Array.isArray(value) ? value.slice(0, limit) : fallback.slice();
     return {
       tasks: list(source.tasks, 500, base.tasks).map(task => ({
