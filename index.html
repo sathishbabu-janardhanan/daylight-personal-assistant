@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="A private, phone-friendly personal assistant workspace.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Daylight — Personal assistant</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Daylight home"><span class="brand-mark">✳</span><span>daylight</span></a>
+      <button class="avatar" id="profileButton" aria-label="Profile and privacy settings">PA</button>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="homeView">
+        <div class="greeting"><div class="eyebrow" id="todayDate"></div><h1>Let’s make today<br><em>feel manageable.</em></h1><p class="muted">Your personal workspace, all in one place.</p></div>
+        <div class="connect-banner"><span class="status-dot"></span><div><strong>Private preview</strong><p>Google isn’t connected yet. Nothing here reads or changes your accounts.</p></div><button class="text-button" data-nav="settings">Setup</button></div>
+        <div class="section-heading"><h2>Today</h2><button class="text-button" data-nav="tasks">View tasks</button></div>
+        <div class="task-card" id="taskCard"></div>
+        <div class="section-heading"><h2>Your assistant</h2></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-nav="inbox"><span class="feature-icon peach">✉</span><strong>Email &amp; files</strong><small>Sort and tidy with review</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-nav="meetings"><span class="feature-icon lavender">◷</span><strong>Meeting notes</strong><small>Capture, summarize, follow up</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-nav="wellbeing"><span class="feature-icon mint">♡</span><strong>Wellbeing</strong><small>Gentle check-ins and routines</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-nav="studio"><span class="feature-icon yellow">▶</span><strong>YouTube studio</strong><small>Plan kid-friendly videos</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-nav="money"><span class="feature-icon blue">↗</span><strong>Portfolio</strong><small>Track stocks and mutual funds</small><span class="card-arrow">↗</span></button>
+          <button class="feature-card" data-nav="settings"><span class="feature-icon neutral">⚙</span><strong>Connections</strong><small>Set up Google services</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="privacy-note"><span>⌑</span><p><strong>Your data stays on this device in this preview.</strong><br>Connectors and secure account sync are the next build step.</p></div>
+      </section>
+
+      <section class="view" id="tasksView"><div class="page-title"><span class="eyebrow">A little at a time</span><h1>My tasks</h1><p class="muted">Keep the important things in view.</p></div><form id="taskForm" class="add-form"><input id="taskInput" maxlength="90" placeholder="Add a task…" aria-label="Task name" required><button class="primary-button">Add</button></form><div class="list-card" id="allTasks"></div></section>
+
+      <section class="view" id="inboxView"><div class="page-title"><span class="eyebrow">Gmail · Google Drive</span><h1>Clear some space.</h1><p class="muted">Review proposed tidy-up actions before anything changes.</p></div><div class="empty-state"><span class="empty-icon peach">✉</span><h2>Connect Google to begin</h2><p>Once connected, the assistant can group newsletters, surface messages needing a reply, and suggest Drive folders or duplicate files.</p><button class="primary-button" data-nav="settings">Set up Google access</button><small>Moves, archive, delete, and send actions will always show a review step.</small></div><div class="mini-list"><div><span class="mini-icon">✓</span><span><strong>Reply queue</strong><small>See messages likely needing your response</small></span><span class="pill">Planned</span></div><div><span class="mini-icon">▤</span><span><strong>Drive tidy-up</strong><small>Group files and spot duplicates</small></span><span class="pill">Planned</span></div></div></section>
+
+      <section class="view" id="meetingsView"><div class="page-title"><span class="eyebrow">Google Meet · Notes</span><h1>Make meetings<br><em>easy to revisit.</em></h1><p class="muted">Start with your own notes, then get a clear summary and action list.</p></div><div class="meeting-actions"><button class="primary-button" id="newNote">＋ Start meeting notes</button><button class="secondary-button" id="pasteTranscript">Paste transcript</button></div><div class="notice"><span>ⓘ</span><p>Recording or transcribing a meeting may require consent. This preview only saves notes you enter or paste yourself.</p></div><div id="meetingList" class="meeting-list"></div><dialog id="noteDialog"><form method="dialog" id="noteForm"><div class="dialog-header"><div><span class="eyebrow">New note</span><h2>Meeting notes</h2></div><button class="close-button" aria-label="Close">×</button></div><label>Meeting title<input id="noteTitle" placeholder="Weekly check-in" required></label><label>Notes or transcript<textarea id="noteBody" rows="8" placeholder="Decisions, ideas, and follow-ups…"></textarea></label><button class="primary-button" id="saveNote">Save notes</button></form></dialog></section>
+
+      <section class="view" id="wellbeingView"><div class="page-title"><span class="eyebrow">Gentle support</span><h1>Check in<br><em>with yourself.</em></h1><p class="muted">Small prompts, on your terms.</p></div><div class="mood-card"><h2>How are you feeling right now?</h2><div class="mood-options"><button data-mood="Good">🙂<small>Good</small></button><button data-mood="Okay">😐<small>Okay</small></button><button data-mood="Low">😔<small>Low</small></button><button data-mood="Stressed">😵‍💫<small>Stressed</small></button></div><p id="moodFeedback" class="muted small"></p></div><div class="section-heading"><h2>Care reminders</h2><button class="text-button" id="addReminder">＋ Add</button></div><div id="reminderList" class="list-card"></div><div class="gentle-card"><span>☀</span><div><strong>A gentle note</strong><p>This can support a routine, but it can’t diagnose or replace care from a health professional.</p></div></div></section>
+
+      <section class="view" id="studioView"><div class="page-title"><span class="eyebrow">YouTube · Creative project</span><h1>Make something<br><em>good for kids.</em></h1><p class="muted">Plan original, age-appropriate videos and keep the publishing checklist handy.</p></div><form id="ideaForm" class="add-form"><input id="ideaInput" maxlength="100" placeholder="New video idea…" aria-label="Video idea" required><button class="primary-button">Add</button></form><div class="section-heading"><h2>Idea board</h2></div><div id="ideaList" class="idea-list"></div><div class="check-card"><h2>Before publishing</h2><p>Review age suitability, originality, music and image rights, privacy, and YouTube’s current rules for content made for children.</p><span class="pill">Publishing needs your approval</span></div></section>
+
+      <section class="view" id="moneyView"><div class="page-title"><span class="eyebrow">Private tracker</span><h1>Your portfolio,<br><em>at a glance.</em></h1><p class="muted">Record holdings and review them without sharing account credentials.</p></div><div class="notice"><span>ⓘ</span><p>Prices and values aren’t live in this preview. It won’t buy, sell, or recommend investments.</p></div><form id="holdingForm" class="holding-form"><input id="holdingName" placeholder="Fund or stock name" aria-label="Holding name" required><div class="input-row"><input id="holdingUnits" inputmode="decimal" type="number" min="0" step="any" placeholder="Units" aria-label="Units"><input id="holdingValue" inputmode="decimal" type="number" min="0" step="any" placeholder="Value per unit" aria-label="Value per unit"></div><button class="primary-button">Add holding</button></form><div id="holdingList" class="list-card"></div></section>
+
+      <section class="view" id="settingsView"><div class="page-title"><span class="eyebrow">Your workspace</span><h1>Connections<br>&amp; privacy.</h1><p class="muted">Choose what the assistant can access and when it needs your review.</p></div><div class="settings-card"><div class="settings-row"><span class="settings-icon">G</span><div><strong>Google account</strong><small>Gmail · Drive · Calendar · Meet</small></div><span class="pill">Not connected</span></div><p>Secure Google sign-in and account permissions are not configured in this preview.</p><button class="secondary-button" id="googleInfo">What will access do?</button></div><div class="settings-card"><div class="settings-row"><span class="settings-icon">⌑</span><div><strong>Local preview data</strong><small>Tasks, notes, ideas, reminders, holdings</small></div></div><p>Saved in this browser on this device. Clearing browser data may remove it.</p><button class="danger-button" id="clearData">Clear preview data</button></div><div class="settings-card"><h2>Review before acting</h2><div class="permission-line">Email send, archive or delete <span>Always review</span></div><div class="permission-line">File move or delete <span>Always review</span></div><div class="permission-line">Publish a video <span>Always review</span></div><div class="permission-line">Portfolio transactions <span>Not available</span></div></div></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item selected" data-nav="home"><span>⌂</span><small>Today</small></button><button class="nav-item" data-nav="inbox"><span>✉</span><small>Inbox</small></button><button class="nav-item" data-nav="meetings"><span>◷</span><small>Meetings</small></button><button class="nav-item" data-nav="wellbeing"><span>♡</span><small>Wellbeing</small></button><button class="nav-item" data-nav="more"><span>•••</span><small>More</small></button></nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
