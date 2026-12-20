@@ -24,7 +24,11 @@ The workflow in `.github/workflows/pages.yml` publishes the repository root to G
 2. Open **Actions** and wait for **Deploy Daylight to GitHub Pages** to finish.
 3. Open the deployed address in Chrome on Android, tap **⋮ > Install app**, and follow the prompts.
 
-The app stores preview entries in that browser’s local storage. Clearing browser data removes them. Avoid entering confidential meeting transcripts or sensitive financial details in this preview.
+The app stores preview entries in that browser’s local storage without encryption. Anyone with access to the same browser profile may be able to read them. Do not enter passwords, Google credentials, account numbers, confidential meeting transcripts, or other highly sensitive information.
+
+## Security limits
+
+The app uses a restrictive Content Security Policy, escapes user-provided text before display, and keeps the offline cache limited to this app’s own files. These measures reduce common browser-side risks; they cannot guarantee that a public website is free from attacks or leaks. GitHub Pages does not let this repository set HTTP response security headers, so protections such as frame-embedding restrictions and strict transport/security headers require a host or proxy that supports custom headers. For sensitive data or account integrations, move to a reviewed backend with encrypted storage, authentication, access controls, audit logging, and tested backups before connecting personal accounts.
 
 ## Project files
 
